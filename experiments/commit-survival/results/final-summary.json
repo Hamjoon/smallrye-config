@@ -1,0 +1,1025 @@
+{
+  "environment_reruns": {
+    "dev": 0,
+    "ouedraogo": 0,
+    "ktester": 0,
+    "testpilot": 0
+  },
+  "environment_rerun_unit": "method attempts; derived groups inherit their source observations",
+  "status": "completed",
+  "finished": "2026-12-12T16:26:45.426004+00:00",
+  "denominators": {
+    "dev": 458,
+    "ouedraogo": 1094,
+    "ktester": 2507,
+    "testpilot": 792
+  },
+  "final_survivors": {
+    "dev": 355,
+    "ouedraogo": 494,
+    "ktester": 1844,
+    "testpilot": 654
+  },
+  "model_rounds": {
+    "ouedraogo": {
+      "config_hash": "3e368b32e2eba2e7d7c1881dab9e8bf2c66504d79be4701d4f7394f088ce2050",
+      "rounds": [
+        {
+          "round": 1,
+          "directory": "round1",
+          "funnel": {
+            "group": "ouedraogo",
+            "round": "round1",
+            "files": 210,
+            "compiled": 113,
+            "methods": 2465,
+            "stable_runs": 1,
+            "stable_passed": 1108,
+            "duplicates": 14,
+            "kept_this_round": 1094,
+            "total_kept": 1094,
+            "developer_denominator": 463,
+            "ratio_to_dev": 2.362850971922246,
+            "per_prompt": {
+              "ZSL": {
+                "files": 42,
+                "compiled": 23,
+                "methods": 421,
+                "stable": 196,
+                "duplicates": 3,
+                "kept": 193
+              },
+              "FSL": {
+                "files": 42,
+                "compiled": 27,
+                "methods": 423,
+                "stable": 224,
+                "duplicates": 1,
+                "kept": 223
+              },
+              "CoT": {
+                "files": 42,
+                "compiled": 23,
+                "methods": 526,
+                "stable": 246,
+                "duplicates": 0,
+                "kept": 246
+              },
+              "ToT": {
+                "files": 42,
+                "compiled": 21,
+                "methods": 526,
+                "stable": 208,
+                "duplicates": 7,
+                "kept": 201
+              },
+              "GToT": {
+                "files": 42,
+                "compiled": 19,
+                "methods": 569,
+                "stable": 234,
+                "duplicates": 3,
+                "kept": 231
+              }
+            },
+            "dev_unmapped_excluded": 0,
+            "notes": []
+          },
+          "model_calls": 210,
+          "import_hints": true
+        }
+      ],
+      "stopped": "max-rounds"
+    },
+    "ktester": {
+      "config_hash": "2076f27ebcec3a7538a1d66aeb2becaf621edc2e13e020b483cc5c8376ea9d35",
+      "rounds": [
+        {
+          "round": 1,
+          "directory": "round1",
+          "funnel": {
+            "group": "ktester",
+            "round": "round1",
+            "files": 387,
+            "compiled": 312,
+            "methods": 4466,
+            "stable_runs": 1,
+            "stable_passed": 2550,
+            "duplicates": 41,
+            "kept_this_round": 2509,
+            "total_kept": 2509,
+            "developer_denominator": 463,
+            "ratio_to_dev": 5.4190064794816415,
+            "per_prompt": {
+              "KTester": {
+                "files": 387,
+                "compiled": 312,
+                "methods": 4466,
+                "stable": 2550,
+                "duplicates": 41,
+                "kept": 2509
+              }
+            },
+            "post_process": {
+              "status": "completed",
+              "visited": 387,
+              "total": 387,
+              "skipped": 1,
+              "error": "io.smallrye.config.SmallRyeConfigBuilder_withMappingNames_Test: spoon.compiler.ModelBuildingException: spoon.compiler.ModelBuildingException: The type Builder is already defined"
+            },
+            "dev_unmapped_excluded": 0,
+            "notes": []
+          },
+          "model_calls": 2742
+        }
+      ],
+      "stopped": "max-rounds"
+    },
+    "testpilot": {
+      "config_hash": "fcd24e7e22f5e0c76a85e2753f07831af6528ca5c02d362ac5669d9e5421cddc",
+      "rounds": [
+        {
+          "round": 1,
+          "directory": "round1",
+          "funnel": {
+            "group": "testpilot",
+            "round": "round1",
+            "files": 3686,
+            "compiled": 1499,
+            "methods": 3696,
+            "stable_runs": 1,
+            "stable_passed": 800,
+            "duplicates": 6,
+            "kept_this_round": 794,
+            "total_kept": 794,
+            "developer_denominator": 463,
+            "ratio_to_dev": 1.714902807775378,
+            "per_prompt": {
+              "sig": {
+                "files": 773,
+                "compiled": 226,
+                "methods": 773,
+                "stable": 93,
+                "duplicates": 1,
+                "kept": 92
+              },
+              "sig-body": {
+                "files": 773,
+                "compiled": 293,
+                "methods": 771,
+                "stable": 193,
+                "duplicates": 2,
+                "kept": 191
+              },
+              "sig-body-doc": {
+                "files": 82,
+                "compiled": 6,
+                "methods": 82,
+                "stable": 5,
+                "duplicates": 0,
+                "kept": 5
+              },
+              "sig-body-doc-retry": {
+                "files": 77,
+                "compiled": 46,
+                "methods": 77,
+                "stable": 23,
+                "duplicates": 0,
+                "kept": 23
+              },
+              "sig-body-doc-usage": {
+                "files": 4,
+                "compiled": 1,
+                "methods": 4,
+                "stable": 1,
+                "duplicates": 0,
+                "kept": 1
+              },
+              "sig-body-doc-usage-retry": {
+                "files": 3,
+                "compiled": 2,
+                "methods": 3,
+                "stable": 1,
+                "duplicates": 0,
+                "kept": 1
+              },
+              "sig-body-retry": {
+                "files": 580,
+                "compiled": 297,
+                "methods": 583,
+                "stable": 167,
+                "duplicates": 0,
+                "kept": 167
+              },
+              "sig-body-usage": {
+                "files": 158,
+                "compiled": 67,
+                "methods": 158,
+                "stable": 43,
+                "duplicates": 2,
+                "kept": 41
+              },
+              "sig-body-usage-retry": {
+                "files": 115,
+                "compiled": 54,
+                "methods": 115,
+                "stable": 27,
+                "duplicates": 0,
+                "kept": 27
+              },
+              "sig-doc": {
+                "files": 82,
+                "compiled": 13,
+                "methods": 82,
+                "stable": 9,
+                "duplicates": 0,
+                "kept": 9
+              },
+              "sig-doc-retry": {
+                "files": 73,
+                "compiled": 31,
+                "methods": 73,
+                "stable": 16,
+                "duplicates": 0,
+                "kept": 16
+              },
+              "sig-doc-usage": {
+                "files": 4,
+                "compiled": 0,
+                "methods": 4,
+                "stable": 0,
+                "duplicates": 0,
+                "kept": 0
+              },
+              "sig-doc-usage-retry": {
+                "files": 4,
+                "compiled": 3,
+                "methods": 4,
+                "stable": 3,
+                "duplicates": 0,
+                "kept": 3
+              },
+              "sig-retry": {
+                "files": 680,
+                "compiled": 337,
+                "methods": 688,
+                "stable": 149,
+                "duplicates": 1,
+                "kept": 148
+              },
+              "sig-usage": {
+                "files": 156,
+                "compiled": 61,
+                "methods": 156,
+                "stable": 34,
+                "duplicates": 0,
+                "kept": 34
+              },
+              "sig-usage-retry": {
+                "files": 122,
+                "compiled": 62,
+                "methods": 123,
+                "stable": 36,
+                "duplicates": 0,
+                "kept": 36
+              }
+            },
+            "dev_unmapped_excluded": 0,
+            "notes": []
+          },
+          "model_calls": 3698
+        }
+      ],
+      "stopped": "max-rounds"
+    }
+  },
+  "phase_seconds": {
+    "prepare": 1517.769,
+    "scope": 1.91,
+    "generate": 11494.622,
+    "screen": 5827.642,
+    "control": 165.236,
+    "survive": 16586.68,
+    "cover": 694.404
+  },
+  "final_verification": {
+    "transition_identity": true,
+    "alive_within_denominator": true,
+    "never_failed_at_most_alive": true,
+    "never_failed_nonincreasing": true,
+    "raw_count_matches": true,
+    "missing_survival_records": 0,
+    "missing_coverage_records": 0
+  },
+  "survival_consistency": {
+    "transition_identity": true,
+    "alive_within_denominator": true,
+    "never_failed_at_most_alive": true,
+    "never_failed_nonincreasing": true,
+    "index_zero_equals_denominators": true,
+    "raw_records": 1200,
+    "expected_raw_records": 1200,
+    "raw_count_matches": true,
+    "missing_records": [],
+    "build_fail_indices": [],
+    "measured_raw_records": 1200,
+    "derived_raw_records": 0,
+    "expected_measured_raw_records": 1200,
+    "expected_derived_raw_records": 0,
+    "skipped_indices": [
+      8,
+      14,
+      19,
+      32,
+      40,
+      43,
+      44,
+      47,
+      52,
+      53,
+      59,
+      63,
+      77,
+      79,
+      82,
+      83,
+      84,
+      85,
+      87,
+      89,
+      90,
+      93,
+      101,
+      102,
+      103,
+      108,
+      109,
+      110,
+      115,
+      118,
+      119,
+      120,
+      125,
+      126,
+      132,
+      137,
+      142,
+      149,
+      150,
+      152,
+      177,
+      180,
+      184,
+      191,
+      192,
+      193,
+      208,
+      210,
+      211,
+      216,
+      220,
+      223,
+      225,
+      227,
+      228,
+      232,
+      238,
+      239,
+      240,
+      241,
+      242,
+      245,
+      247,
+      250,
+      255,
+      258,
+      260,
+      264,
+      265,
+      271,
+      272,
+      278,
+      293,
+      295,
+      296,
+      297,
+      298
+    ]
+  },
+  "coverage_consistency": {
+    "coverage_indices": 157,
+    "production_changes": 115,
+    "identical_executable_line_sets": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      10,
+      11,
+      12,
+      16,
+      17,
+      18,
+      21,
+      22,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      34,
+      35,
+      36,
+      37,
+      38,
+      42,
+      45,
+      46,
+      57,
+      58,
+      61,
+      62,
+      65,
+      66,
+      67,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      81,
+      86,
+      88,
+      91,
+      92,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      105,
+      106,
+      107,
+      111,
+      112,
+      113,
+      114,
+      116,
+      122,
+      123,
+      124,
+      129,
+      130,
+      138,
+      139,
+      140,
+      145,
+      146,
+      147,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      176,
+      178,
+      179,
+      182,
+      183,
+      187,
+      188,
+      189,
+      190,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      209,
+      214,
+      215,
+      218,
+      219,
+      222,
+      224,
+      230,
+      231,
+      236,
+      237,
+      252,
+      253,
+      254,
+      257,
+      259,
+      262,
+      263,
+      268,
+      269,
+      274,
+      275,
+      276,
+      277,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      294,
+      299,
+      300
+    ],
+    "missing": [],
+    "zero_executable_change_commits": 19,
+    "unavailable_commits": 0,
+    "totals": {
+      "all": {
+        "executable": 2632,
+        "dev": 2154,
+        "ouedraogo": 330,
+        "ktester": 1019,
+        "testpilot": 1457
+      },
+      "scope": {
+        "executable": 2304,
+        "dev": 1945,
+        "ouedraogo": 198,
+        "ktester": 864,
+        "testpilot": 1286
+      },
+      "other": {
+        "executable": 328,
+        "dev": 209,
+        "ouedraogo": 132,
+        "ktester": 155,
+        "testpilot": 171
+      }
+    },
+    "totals_passing_only": {
+      "all": {
+        "dev": 2140,
+        "ouedraogo": 325,
+        "ktester": 1011,
+        "testpilot": 1441
+      },
+      "scope": {
+        "dev": 1931,
+        "ouedraogo": 193,
+        "ktester": 856,
+        "testpilot": 1270
+      },
+      "other": {
+        "dev": 209,
+        "ouedraogo": 132,
+        "ktester": 155,
+        "testpilot": 171
+      }
+    },
+    "totals_broken_in_listed_commits": {
+      "all": {
+        "dev": 101,
+        "ouedraogo": 573,
+        "ktester": 641,
+        "testpilot": 122
+      },
+      "scope": {
+        "dev": 63,
+        "ouedraogo": 489,
+        "ktester": 480,
+        "testpilot": 71
+      },
+      "other": {
+        "dev": 50,
+        "ouedraogo": 95,
+        "ktester": 189,
+        "testpilot": 62
+      }
+    },
+    "baseline": {
+      "src/main/java/io/smallrye/config/AbstractLocationConfigSourceFactory.java": {
+        "executable": 7,
+        "dev": 7,
+        "ouedraogo": 1,
+        "ktester": 2,
+        "testpilot": 4
+      },
+      "src/main/java/io/smallrye/config/AbstractLocationConfigSourceLoader.java": {
+        "executable": 144,
+        "dev": 97,
+        "ouedraogo": 82,
+        "ktester": 68,
+        "testpilot": 54
+      },
+      "src/main/java/io/smallrye/config/AbstractMappingConfigSourceInterceptor.java": {
+        "executable": 17,
+        "dev": 17,
+        "ouedraogo": 17,
+        "ktester": 17,
+        "testpilot": 17
+      },
+      "src/main/java/io/smallrye/config/ConfigMappingClass.java": {
+        "executable": 23,
+        "dev": 21,
+        "ouedraogo": 23,
+        "ktester": 22,
+        "testpilot": 21
+      },
+      "src/main/java/io/smallrye/config/ConfigMappingContext.java": {
+        "executable": 324,
+        "dev": 305,
+        "ouedraogo": 34,
+        "ktester": 65,
+        "testpilot": 77
+      },
+      "src/main/java/io/smallrye/config/ConfigMappingGenerator.java": {
+        "executable": 516,
+        "dev": 399,
+        "ouedraogo": 261,
+        "ktester": 76,
+        "testpilot": 216
+      },
+      "src/main/java/io/smallrye/config/ConfigMappingInterface.java": {
+        "executable": 407,
+        "dev": 355,
+        "ouedraogo": 298,
+        "ktester": 122,
+        "testpilot": 223
+      },
+      "src/main/java/io/smallrye/config/ConfigMappingLoader.java": {
+        "executable": 73,
+        "dev": 52,
+        "ouedraogo": 30,
+        "ktester": 21,
+        "testpilot": 39
+      },
+      "src/main/java/io/smallrye/config/ConfigMappingNames.java": {
+        "executable": 23,
+        "dev": 23,
+        "ouedraogo": 23,
+        "ktester": 4,
+        "testpilot": 22
+      },
+      "src/main/java/io/smallrye/config/ConfigMappingProvider.java": {
+        "executable": 197,
+        "dev": 193,
+        "ouedraogo": 128,
+        "ktester": 72,
+        "testpilot": 128
+      },
+      "src/main/java/io/smallrye/config/ConfigMappings.java": {
+        "executable": 145,
+        "dev": 134,
+        "ouedraogo": 42,
+        "ktester": 2,
+        "testpilot": 76
+      },
+      "src/main/java/io/smallrye/config/ConfigValidationException.java": {
+        "executable": 25,
+        "dev": 25,
+        "ouedraogo": 25,
+        "ktester": 25,
+        "testpilot": 19
+      },
+      "src/main/java/io/smallrye/config/ConfigValue.java": {
+        "executable": 110,
+        "dev": 99,
+        "ouedraogo": 105,
+        "ktester": 103,
+        "testpilot": 97
+      },
+      "src/main/java/io/smallrye/config/ConfigValueMapStringView.java": {
+        "executable": 46,
+        "dev": 46,
+        "ouedraogo": 46,
+        "ktester": 46,
+        "testpilot": 46
+      },
+      "src/main/java/io/smallrye/config/ConfigValueMapView.java": {
+        "executable": 31,
+        "dev": 31,
+        "ouedraogo": 31,
+        "ktester": 30,
+        "testpilot": 30
+      },
+      "src/main/java/io/smallrye/config/ConfigurableConfigSource.java": {
+        "executable": 16,
+        "dev": 12,
+        "ouedraogo": 16,
+        "ktester": 8,
+        "testpilot": 11
+      },
+      "src/main/java/io/smallrye/config/Converters.java": {
+        "executable": 348,
+        "dev": 250,
+        "ouedraogo": 120,
+        "ktester": 250,
+        "testpilot": 249
+      },
+      "src/main/java/io/smallrye/config/DefaultValuesConfigSource.java": {
+        "executable": 17,
+        "dev": 17,
+        "ouedraogo": 17,
+        "ktester": 17,
+        "testpilot": 17
+      },
+      "src/main/java/io/smallrye/config/DotEnvConfigSourceProvider.java": {
+        "executable": 17,
+        "dev": 16,
+        "ouedraogo": 15,
+        "ktester": 16,
+        "testpilot": 16
+      },
+      "src/main/java/io/smallrye/config/EnvConfigSource.java": {
+        "executable": 153,
+        "dev": 133,
+        "ouedraogo": 113,
+        "ktester": 116,
+        "testpilot": 95
+      },
+      "src/main/java/io/smallrye/config/ExpressionConfigSourceInterceptor.java": {
+        "executable": 45,
+        "dev": 45,
+        "ouedraogo": 41,
+        "ktester": 39,
+        "testpilot": 28
+      },
+      "src/main/java/io/smallrye/config/Expressions.java": {
+        "executable": 14,
+        "dev": 11,
+        "ouedraogo": 14,
+        "ktester": 11,
+        "testpilot": 12
+      },
+      "src/main/java/io/smallrye/config/FallbackConfigSourceInterceptor.java": {
+        "executable": 12,
+        "dev": 12,
+        "ouedraogo": 12,
+        "ktester": 9,
+        "testpilot": 12
+      },
+      "src/main/java/io/smallrye/config/ImplicitConverters.java": {
+        "executable": 83,
+        "dev": 63,
+        "ouedraogo": 80,
+        "ktester": 46,
+        "testpilot": 60
+      },
+      "src/main/java/io/smallrye/config/KeyMap.java": {
+        "executable": 195,
+        "dev": 139,
+        "ouedraogo": 160,
+        "ktester": 189,
+        "testpilot": 121
+      },
+      "src/main/java/io/smallrye/config/LoggingConfigSourceInterceptor.java": {
+        "executable": 16,
+        "dev": 15,
+        "ouedraogo": 0,
+        "ktester": 5,
+        "testpilot": 5
+      },
+      "src/main/java/io/smallrye/config/NameIterator.java": {
+        "executable": 149,
+        "dev": 88,
+        "ouedraogo": 142,
+        "ktester": 143,
+        "testpilot": 99
+      },
+      "src/main/java/io/smallrye/config/ProfileConfigSourceInterceptor.java": {
+        "executable": 57,
+        "dev": 57,
+        "ouedraogo": 55,
+        "ktester": 52,
+        "testpilot": 51
+      },
+      "src/main/java/io/smallrye/config/PropertiesConfigSourceProvider.java": {
+        "executable": 15,
+        "dev": 10,
+        "ouedraogo": 15,
+        "ktester": 14,
+        "testpilot": 15
+      },
+      "src/main/java/io/smallrye/config/PropertiesLocationConfigSourceFactory.java": {
+        "executable": 4,
+        "dev": 4,
+        "ouedraogo": 3,
+        "ktester": 3,
+        "testpilot": 4
+      },
+      "src/main/java/io/smallrye/config/PropertyName.java": {
+        "executable": 64,
+        "dev": 61,
+        "ouedraogo": 60,
+        "ktester": 57,
+        "testpilot": 59
+      },
+      "src/main/java/io/smallrye/config/RelocateConfigSourceInterceptor.java": {
+        "executable": 12,
+        "dev": 12,
+        "ouedraogo": 12,
+        "ktester": 12,
+        "testpilot": 12
+      },
+      "src/main/java/io/smallrye/config/SecretKeys.java": {
+        "executable": 22,
+        "dev": 20,
+        "ouedraogo": 21,
+        "ktester": 21,
+        "testpilot": 20
+      },
+      "src/main/java/io/smallrye/config/SecretKeysConfigSourceInterceptor.java": {
+        "executable": 16,
+        "dev": 16,
+        "ouedraogo": 5,
+        "ktester": 16,
+        "testpilot": 14
+      },
+      "src/main/java/io/smallrye/config/SecretKeysHandlerConfigSourceInterceptor.java": {
+        "executable": 21,
+        "dev": 18,
+        "ouedraogo": 19,
+        "ktester": 17,
+        "testpilot": 8
+      },
+      "src/main/java/io/smallrye/config/SecuritySupport.java": {
+        "executable": 33,
+        "dev": 4,
+        "ouedraogo": 4,
+        "ktester": 4,
+        "testpilot": 12
+      },
+      "src/main/java/io/smallrye/config/SmallRyeConfig.java": {
+        "executable": 397,
+        "dev": 385,
+        "ouedraogo": 149,
+        "ktester": 333,
+        "testpilot": 370
+      },
+      "src/main/java/io/smallrye/config/SmallRyeConfigBuilder.java": {
+        "executable": 332,
+        "dev": 286,
+        "ouedraogo": 44,
+        "ktester": 266,
+        "testpilot": 240
+      },
+      "src/main/java/io/smallrye/config/SmallRyeConfigProviderResolver.java": {
+        "executable": 61,
+        "dev": 51,
+        "ouedraogo": 0,
+        "ktester": 43,
+        "testpilot": 55
+      },
+      "src/main/java/io/smallrye/config/SmallRyeConfigSourceInterceptorContext.java": {
+        "executable": 20,
+        "dev": 8,
+        "ouedraogo": 7,
+        "ktester": 8,
+        "testpilot": 8
+      },
+      "src/main/java/io/smallrye/config/SmallRyeConfigSources.java": {
+        "executable": 44,
+        "dev": 44,
+        "ouedraogo": 20,
+        "ktester": 38,
+        "testpilot": 38
+      },
+      "src/main/java/io/smallrye/config/SysPropConfigSource.java": {
+        "executable": 6,
+        "dev": 6,
+        "ouedraogo": 6,
+        "ktester": 6,
+        "testpilot": 6
+      }
+    }
+  },
+  "pushed": false,
+  "selection": "affected",
+  "selection_totals": {
+    "dev": {
+      "executed": 96408,
+      "carried": 5726
+    },
+    "ouedraogo": {
+      "executed": 155524,
+      "carried": 88438
+    },
+    "ktester": {
+      "executed": 351302,
+      "carried": 207759
+    },
+    "testpilot": {
+      "executed": 107916,
+      "carried": 68700
+    }
+  },
+  "selection_control": {
+    "dev": {
+      "executed": 463,
+      "carried": 0
+    },
+    "ouedraogo": {
+      "executed": 1094,
+      "carried": 0
+    },
+    "ktester": {
+      "executed": 2509,
+      "carried": 0
+    },
+    "testpilot": {
+      "executed": 794,
+      "carried": 0
+    }
+  },
+  "execution": "batch",
+  "coverage_scope": "production",
+  "ignored_settings": [
+    "survival.flaky_rerun",
+    "survival.environment_errors"
+  ],
+  "dev_unmapped_excluded": 0,
+  "notes": [
+    "dev: excluded after control at t: 5; denominator used: 458",
+    "ouedraogo: excluded after control at t: 0; denominator used: 1094",
+    "ktester: excluded after control at t: 2; denominator used: 2507",
+    "testpilot: excluded after control at t: 2; denominator used: 792",
+    "Batch execution measures production line coverage. Flaky and environment reruns are ignored for batch measurements."
+  ],
+  "control_excluded": {
+    "dev": 5,
+    "ouedraogo": 0,
+    "ktester": 2,
+    "testpilot": 2
+  },
+  "dev_build_discovery": {
+    "command": [
+      "mvn",
+      "-o",
+      "test",
+      "-Dmaven.test.failure.ignore=true",
+      "-pl",
+      "implementation",
+      "-am"
+    ],
+    "cwd": "/repo/experiments/commit-survival/work/checkouts/0",
+    "exit_code": 0,
+    "timeout": false,
+    "seconds": 8.287,
+    "log": "results/dev-build-test-phase.log",
+    "input_sha256": "72f04356c669b807bdef67d9f086085acbc70743db615a10a56c418ff5874762",
+    "sha": "838b091d55b277f31994531efedc0ba0ae69133a",
+    "complete": true,
+    "counts": {
+      "run": 543,
+      "failed": 0,
+      "skipped": 3,
+      "methods_run": 463,
+      "excluded": 3,
+      "unmapped": 0
+    },
+    "excluded_by_reason": {
+      "disabled": 3
+    },
+    "inherited_methods_run": 0,
+    "unmapped_by_reason": {},
+    "reason_basis": "Skipped reports and literal module Surefire configuration/source annotations; otherwise not-reported-by-build"
+  }
+}

@@ -1,0 +1,137 @@
+name: smallrye-config-rerun-broken-regen-policies
+project:
+  repo: /opt/experiment/experiment-projects/smallrye-config
+  language: java
+  build: maven
+  module: implementation          # artifact smallrye-config-core; built with -pl implementation -am
+  test_framework: junit5
+anchor: "3.6.0"                   # 838b091d, 2024-02-28
+range:
+  branch: origin/main
+  end: 98fe01edffa26aef5415efe8f9a0fe0130f9a58a   # first-parent commit #300 after the anchor (2025-08-21)
+  mode: first-parent
+  limit: 300                      # minor releases inside: 3.7.0 (#15), 3.8.0 (#33), 3.9.0 (#80), 3.10.0 (#133), 3.11.0 (#181), 3.12.0 (#212), 3.13.0 (#251)
+  skip_untouched: main-sources
+scope:
+  rule: all-eligible              # every production class with at least one target method
+  rank_by: change-count
+  min_methods: 1
+  exclude_accessor_heavy: false
+  target_methods: [50, 80]        # ignored by all-eligible
+  max_dev_scope: 400              # ignored by all-eligible
+  max_classes: 10                 # ignored by all-eligible
+  classes: []
+  min_classes: 1
+dev:
+  discovery: build                # developer candidates = tests the project's own surefire run executes
+  unmapped: exclude
+  stable_runs: 1                  # one passing run at t
+  exclude: []
+  groups:
+    - name: dev                   # project-wide developer tests
+      denominator: project
+model:
+  provider: openrouter
+  name: openai/gpt-oss-120b
+  env_file: /opt/experiment/setup/model.env
+  env_key: OPENROUTER_API_KEY
+generators:
+  - name: ouedraogo
+    display: Ouédraogo
+    method: ouedraogo
+    impl: native
+    params: {prompts: [ZSL, FSL, CoT, ToT, GToT], temperature: 0.7, max_tokens: 16384, workers: 8}
+    rounds: {max: 1}
+    context:
+      dependency_signatures: {enabled: true, max_types: 200, max_lines: 5000}
+    prompt:
+      api_constraint: true
+      import_hints: true          # package and import lines in the prompt
+    postprocess:
+      import_repair: {enabled: true, passes: 2}
+  - name: ktester
+    display: KTester
+    method: ktester
+    impl: author-tool
+    tool_path: /opt/experiment/experiment-projects/KTester-lookup-fix
+    docker:
+      compose_files:
+        - /opt/experiment/experiment-projects/KTester-lookup-fix/docker/compose.yml
+        - /opt/experiment/setup/ktester-lab.compose.yml   # lab container only: mem_limit 48g
+      service: ktester
+      mounts:
+        /opt/experiment/experiment-projects/smallrye-config: /repo
+        /opt/experiment/experiment-projects/KTester-lookup-fix: /work
+    params: {fix_tries: 3, temperature: 0.5, workers: 32}   # lab server (64 cores). Lower on OpenRouter 429 and record the value
+    rounds: {max: 1}
+  - name: testpilot
+    display: TestPilot
+    method: testpilot
+    impl: native
+    params: {temperature: 0, max_tokens: 16384, completions: 2, workers: 32, max_snippets: 3, snippet_lines: 20}
+    rounds: {max: 1}
+    context:
+      dependency_signatures: {enabled: false, max_types: 200, max_lines: 5000}   # limits for the import-hints block only
+screen:
+  stable_runs: 1
+  dedup: exact-body
+  matching: none
+survival:
+  execution: batch                # one JVM batch per commit; survival and changed-line coverage in one pass
+  selection: affected             # rerun only tests whose dependencies changed
+  definition: per-commit-fixed-denominator   # every test is judged at every evaluated commit
+  flaky_rerun: 1
+  build_fail: carry-over
+  environment_errors:
+    patterns: ["java.net.BindException"]   # same as 2026-11 week 1
+    max_reruns: 3
+    backoff_seconds: 5
+coverage:
+  universe: production          # whole-project line coverage at each commit (files added after t included)
+  changed_line: true
+  at_anchor: true
+  groups: executed              # union over every test executed at the commit, passing or failing
+runner:
+  docker:
+    image: survival-java:17       # t fails on the JDK 25 runner (546 developer tests: 19 failures, 442 errors); on JDK 17 all pass (2026-12-11)
+    m2_volume: survival-m2-smallrye-config   # own Maven cache: java-util runs at the same time on survival-m2
+    mounts:
+      /opt/experiment/experiment-projects/smallrye-config: /repo
+    env_file: /opt/experiment/setup/model.env
+  javac_mode: reused-jvm          # active only on a JDK 25 runner; falls back to one javac per compile on JDK 17
+  reuse:
+    checkouts: null
+    classpath_cache: null
+  workers: {build: 24, survive: 32, cover: 32}   # lab server: 64 cores, 251 GB
+  timeouts: {build: 600, compile: 300, test_class: 120}
+  jvm: {launcher: 1g, javac: 512m, jacoco: 2g}
+  cache: {classpath: pom-sha256, node_modules: lockfile-sha256}
+
+policies:
+  regenerate_developer: false                 # per-policy developer switch below
+  baseline: experiments/commit-survival       # one-time generation run (read-only)
+  baseline_config: null
+  groups:
+  - dev
+  - ouedraogo
+  - ktester
+  - testpilot
+  releases:                                   # minor releases nearest to 1/3 (#100) and 2/3 (#200) of the 300 commits: 3.9.0 (#80), 3.12.0 (#212); confirm with survival policy plan
+  - "3.9.0"
+  - "3.12.0"
+  threshold: 0.5
+  max_threshold_triggers: 1
+  generator_overrides:
+    ktester: {params: {fix_tries: 3}}
+    ouedraogo: {params: {workers: 8}}   # concurrent model calls per generation; x4 policies.concurrency = up to 32
+    testpilot: {params: {workers: 32, completions: 1}}  # 2026-12-12: one completion per prompt at regeneration points (baseline: 2), to shorten the weekly run; x concurrency 2 = 64 concurrent calls
+  concurrency:
+    ktester: 4
+    ouedraogo: 4
+    testpilot: 2
+    dev_selection: 2
+  fill_seed: 20261029
+  set:
+  - {name: release-reset, trigger: release, action: reset, developer: regenerate}
+  - {name: half-reset, trigger: threshold, action: reset, developer: regenerate}
+  - {name: half-fill, trigger: threshold, action: fill, developer: keep}
